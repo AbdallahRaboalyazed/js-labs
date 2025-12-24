@@ -1,0 +1,52 @@
+<button onclick="OpenWin()">Open Child</button>
+<button onclick="StartMove()">Start Move</button>
+<button onclick="StopMove()">Stop</button>
+<button onclick="closeWin()">Close</button>
+<button onclick="OpenAd()">Open Ad</button>
+
+<script>
+    
+let win;
+let intervalId;
+
+let y = 0;
+let dir = 1;      
+let step = 10;   
+let ad;
+function OpenAd(){
+  ad = open("./ad.html", "", "width=350,height=200");
+  ad.focus();
+}
+function OpenWin(){
+  win = open("./win.html", "", "width=200,height=150");
+  win.focus();
+}
+
+function closeWin(){
+  if(win && !win.closed) win.close();
+}
+
+function StartMove(){
+  if(!win || win.closed) OpenWin();
+
+  clearInterval(intervalId);
+
+  intervalId = setInterval(() => {
+
+    let maxY = screen.height - 200; 
+
+    y += dir * step;
+
+    if(y <= 0){ y = 0; dir = 1; }
+    if(y >= maxY){ y = maxY; dir = -1; }
+
+    win.moveTo(50, y);
+    win.focus(); 
+  }, 30);
+}
+
+function StopMove(){
+  clearInterval(intervalId);
+  if(win && !win.closed) win.focus();
+}
+</script>

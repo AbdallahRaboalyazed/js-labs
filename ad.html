@@ -1,0 +1,22 @@
+<div style="height:1200px; font-family:Arial;">
+  <h2>AD</h2>
+  <p>Offer 1 ...</p>
+  <p>Offer 2 ...</p>
+  <p>Offer 3 ...</p>
+  <p>Offer 4 ...</p>
+  <p>Offer 5 ...</p>
+  <p>Offer 6 ...</p>
+  <p>Offer 7 ...</p>
+  <p>Offer 8 ...</p>
+  <p>Offer 9 ...</p>
+</div>
+
+<script>
+let dir = 1;
+setInterval(() => {
+  scrollBy(0, dir * 5);
+
+  if(window.scrollY + innerHeight >= document.body.scrollHeight) dir = -1;
+  if(window.scrollY <= 0) dir = 1;
+}, 30);
+</script>

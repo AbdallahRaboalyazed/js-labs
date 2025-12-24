@@ -1,0 +1,22 @@
+<h3>Flying Child</h3>
+<button onclick="typingMsg()">Typing Msg</button>
+
+<script>
+function typingMsg(){
+  let w = open("", "", "width=300,height=150");
+  w.document.write(`<h3 id="m"></h3>`);
+
+  let text = "Typing message ...";
+  let i = 0;
+
+  let id = w.setInterval(() => {
+    w.document.getElementById("m").innerText += text[i];
+    i++;
+    if(i === text.length) w.clearInterval(id);
+  }, 80);
+
+  w.setTimeout(() => {
+    w.close();
+  }, 3000);
+}
+</script>
